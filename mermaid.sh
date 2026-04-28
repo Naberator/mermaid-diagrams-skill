@@ -6,7 +6,11 @@ set -e
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 CONFIG_FILE="$SCRIPT_DIR/mermaid-config.json"
-NPX_PATH="/Users/ziv.r/Library/pnpm/npx"
+NPX_PATH="$(command -v npx)"
+if [ -z "$NPX_PATH" ]; then
+    echo "Error: npx not found in PATH. Install Node.js (https://nodejs.org) first." >&2
+    exit 1
+fi
 MMDC="@mermaid-js/mermaid-cli"
 
 SCALE="2"
